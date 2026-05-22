@@ -1,0 +1,51 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: metrics-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/agriServe_metrics?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:026363}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: false
+    hostname: localhost
+    instance-id: ${spring.application.name}:${server.port}
+
+jwt:
+  secret: ${JWT_SECRET:5A7234753778214125442A472D4B6150645367566B5970337336763979244226452948404D635166546A576E5A7234753778214125442A472D4B6150645367566B}
+  expiration: 86400000
+
+metrics:
+  program-cron: "0 0 2 * * ?"
+  officer-cron: "0 0 2 * * MON"
+
+clients:
+  identity-service:
+    base-url: ${IDENTITY_SERVICE_BASE_URL:http://identity-service}
+  training-service:
+    base-url: ${TRAINING_SERVICE_BASE_URL:http://training-service}
+  advisory-service:
+    base-url: ${ADVISORY_SERVICE_BASE_URL:http://advisory-service}
+
+logging:
+  level:
+    com.agriServe.metrics: DEBUG
+    org.springframework.web: INFO

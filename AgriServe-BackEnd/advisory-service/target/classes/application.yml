@@ -1,0 +1,58 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: advisory-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/agriServe_advisory?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: false
+    hostname: localhost
+    instance-id: ${spring.application.name}:${server.port}
+
+jwt:
+  secret: ${JWT_SECRET:5A7234753778214125442A472D4B6150645367566B5970337336763979244226452948404D635166546A576E5A7234753778214125442A472D4B6150645367566B}
+  expiration: 86400000
+
+# File storage configuration
+app:
+  file:
+    upload-dir: uploads
+    max-file-size: 52428800  # 50MB in bytes
+    allowed-extensions: pdf,doc,docx,txt,jpg,jpeg,png,xlsx,xls
+
+clients:
+  identity-service:
+    base-url: ${IDENTITY_SERVICE_BASE_URL:http://identity-service}
+  farmer-service:
+    base-url: ${FARMER_SERVICE_BASE_URL:http://farmer-service}
+  notification-service:
+    base-url: ${NOTIFICATION_SERVICE_BASE_URL:http://notification-service}
+
+logging:
+  level:
+    com.agriServe.advisoryservice: DEBUG
+    org.springframework.security: INFO

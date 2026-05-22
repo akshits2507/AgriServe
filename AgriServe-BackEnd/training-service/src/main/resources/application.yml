@@ -1,0 +1,49 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: training-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/agriServe_training?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: false
+    hostname: localhost
+    instance-id: ${spring.application.name}:${server.port}
+
+jwt:
+  secret: ${JWT_SECRET:5A7234753778214125442A472D4B6150645367566B5970337336763979244226452948404D635166546A576E5A7234753778214125442A472D4B6150645367566B}
+  expiration: 86400000
+
+clients:
+  identity-service:
+    base-url: ${IDENTITY_SERVICE_BASE_URL:http://identity-service}
+  farmer-service:
+    base-url: ${FARMER_SERVICE_BASE_URL:http://farmer-service}
+  notification-service:
+    base-url: ${NOTIFICATION_SERVICE_BASE_URL:http://notification-service}
+
+logging:
+  level:
+    com.agriServe.training: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
